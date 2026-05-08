@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Attraction list</title>
+</head>
+<body style="display: flex; justify-content: center ;align-items: center">
+<div>
+
+    <header style="width: 800px; align-items: center; border: 1px; background-color: greenyellow">
+        <h1 style="text-align: center">Header</h1>
+        <div style="display: flex; justify-content: space-between; width: 100%">
+            <form th:action="@{/attractions}" method="get">
+                <input type="text" name="name">
+                <button>Search</button>
+            </form>
+
+            <button>
+                <a th:href="@{/attractions/add}">Add+</a>
+            </button>
+        </div>
+    </header>
+
+    <div>
+        <table border="1" cellpadding="20" style="width: 800px; margin-top: 20px">
+            <thead>
+                <tr>
+                    <th>id</th>
+                    <th>name</th>
+                    <th>location</th>
+                    <th>description</th>
+                    <th>rating</th>
+                    <th>coverImage</th>
+                    <th>action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="a: ${attractions}">
+                    <td th:text="${a.id}"></td>
+                    <td th:text="${a.name}"></td>
+                    <td th:text="${a.location}"></td>
+                    <td th:text="${a.description}"></td>
+                    <td th:text="${a.rating}"></td>
+                    <td th:text="${a.coverImage}"></td>
+                    <td>
+                        <button>
+                            <a th:href="@{/attractions/edit/{id}(id=${a.id})}">Edit</a>
+                        </button>
+                        <button>
+                            <a th:href="@{/attractions/delete/{id}(id=${a.id})}">Delete</a>
+                        </button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+    </div>
+
+<footer></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Form Add</title>
+
+    <style>
+        body{
+            display: flex;
+            flex-flow: column;
+            align-items: center;
+            justify-content: center;
+        }
+        input{
+            padding: 10px;
+        }
+        .div{
+            margin: 10px;
+        }
+    </style>
+</head>
+<body>
+<h1>Form Them moi</h1>
+<form action="/attractions/add" method="post" th:object="${attraction}">
+    <div class="div">
+
+    <label for="">id</label>
+    <input type="number" th:field="*{id}">
+    <br>
+    </div>
+
+
+    <div class="div">
+    <label for="">name</label>
+    <input type="text" th:field="*{name}">
+    <p style="color: red" th:if="${#fields.hasErrors('name')}" th:text="${#fields.errors('name')[0]}"></p>
+    </div>
+
+    <div class="div">
+
+    <label for="">location</label>
+    <input type="text" th:field="*{location}">
+    <p style="color: red" th:if="${#fields.hasErrors('location')}" th:text="${#fields.errors('location')[0]}"></p>
+    </div>
+
+    <div class="div">
+
+    <label for="">description</label>
+    <input type="text" th:field="*{description}">
+<!--    <p style="color: red" th:if="${#fields.hasErrors('description')}" th:text="${#fields.errors('id')[0]}"></p>-->
+    </div>
+
+    <div class="div">
+
+    <label for="">rating</label>
+    <input type="number" th:field="*{rating}">
+    <p style="color: red" th:if="${#fields.hasErrors('rating')}" th:text="${#fields.errors('rating')[0]}"></p>
+    </div>
+
+    <input type="text" th:field="*{coverImage}" hidden="hidden">
+
+    <button type="submit">Submit</button>
+</form>
+</body>
+</html>
